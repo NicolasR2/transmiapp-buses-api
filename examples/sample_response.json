@@ -1,0 +1,67 @@
+[
+  {
+    "id": "7305",
+    "route_id": 11231,
+    "latitude": 4.676548575253575,
+    "longitude": -74.11823253771149,
+    "label": "E0305",
+    "lasttime": "03:16:48 PM",
+    "ruta_extraida": "1",
+    "destino_limpio": "Universidades",
+    "posicion": 576,
+    "angulo": 147,
+    "nombre_sistema": "TransMilenio"
+  },
+  {
+    "id": "7026",
+    "route_id": 11231,
+    "latitude": 4.66420929049902,
+    "longitude": -74.11025134514743,
+    "label": "E0026",
+    "lasttime": "03:16:44 PM",
+    "ruta_extraida": "1",
+    "destino_limpio": "Universidades",
+    "posicion": 2210,
+    "angulo": 146,
+    "nombre_sistema": "TransMilenio"
+  },
+  {
+    "id": "7306",
+    "route_id": 11231,
+    "latitude": 4.638842785683509,
+    "longitude": -74.09402015138787,
+    "label": "E0306",
+    "lasttime": "03:16:58 PM",
+    "ruta_extraida": "1",
+    "destino_limpio": "Universidades",
+    "posicion": 5556,
+    "angulo": 149,
+    "nombre_sistema": "TransMilenio"
+  },
+  {
+    "id": "41053",
+    "route_id": 11231,
+    "latitude": 4.6302445422586755,
+    "longitude": -74.0831772298429,
+    "label": "T10053",
+    "lasttime": "03:16:45 PM",
+    "ruta_extraida": "1",
+    "destino_limpio": "Universidades",
+    "posicion": 7158,
+    "angulo": 146,
+    "nombre_sistema": "TransMilenio"
+  },
+  {
+    "id": "10051",
+    "route_id": 11231,
+    "latitude": 4.609246993713471,
+    "longitude": -74.06714929888987,
+    "label": "D0051",
+    "lasttime": "03:17:04 PM",
+    "ruta_extraida": "1",
+    "destino_limpio": "Universidades",
+    "posicion": 10118,
+    "angulo": 120,
+    "nombre_sistema": "TransMilenio"
+  }
+]

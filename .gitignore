@@ -1,0 +1,14 @@
+# Variables de entorno con identificadores propios (nunca commitear)
+.env
+
+# Artefactos de Python
+__pycache__/
+*.pyc
+
+# Capturas de trafico y binarios (no deben publicarse)
+*.flows
+body.bin
+*.bin
+
+# Entornos virtuales
+.venv*

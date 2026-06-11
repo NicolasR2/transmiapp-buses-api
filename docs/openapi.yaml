@@ -1,0 +1,140 @@
+openapi: 3.0.3
+info:
+  title: TransMi App - API no oficial de buses en tiempo real
+  description: >
+    Especificacion NO oficial del endpoint no documentado que usa la app "TransMi App"
+    (TransMilenio, Bogota) para obtener las posiciones en vivo de los buses de una ruta.
+    Documentada con fines educativos y de civic-tech a partir de observacion pasiva del
+    trafico de la app. Sin afiliacion con TransMilenio S.A. El endpoint puede cambiar o
+    dejar de funcionar sin previo aviso. Usar de forma responsable: respetar una cadencia
+    minima de ~20-30 s entre consultas por ruta; no escanear ni forzar.
+  version: 1.0.0
+  license:
+    name: MIT
+servers:
+  - url: https://tmsa-transmiapp-shvpc.uc.r.appspot.com
+    description: Backend en Google App Engine (tmsa = TransMilenio S.A.)
+paths:
+  /buses:
+    post:
+      operationId: getBuses
+      summary: Lista los buses en circulacion de una ruta
+      description: >
+        Devuelve el conjunto de buses que estan actualmente en servicio en la ruta indicada,
+        con su posicion GPS, rumbo y hora del ultimo reporte. La respuesta llega comprimida
+        con gzip. Respeta una cadencia minima de ~20-30 s entre llamadas por ruta.
+      parameters:
+        - name: version
+          in: header
+          required: false
+          description: Version de la app cliente.
+          schema:
+            type: string
+            example: "2.9.5"
+        - name: user-agent
+          in: header
+          required: false
+          description: Cliente HTTP. La app usa OkHttp; puedes usar un User-Agent honesto propio.
+          schema:
+            type: string
+            example: "okhttp/4.12.0"
+        - name: appid
+          in: header
+          required: true
+          description: >
+            Identificador de aplicacion. Provisto por el usuario; obten el tuyo capturando tu
+            propio trafico. No se publica en este proyecto.
+          schema:
+            type: string
+        - name: uuid
+          in: header
+          required: true
+          description: >
+            Identificador de instalacion/dispositivo. Provisto por el usuario; obten el tuyo.
+            No se publica en este proyecto.
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BusesRequest'
+            example:
+              ruta: "1"
+              Nombre: "Universidades"
+      responses:
+        '200':
+          description: Array de buses actualmente en servicio en la ruta.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Bus'
+              example:
+                - id: "7305"
+                  route_id: 11231
+                  latitude: 4.676548575253575
+                  longitude: -74.11823253771149
+                  label: "E0305"
+                  lasttime: "03:16:48 PM"
+                  ruta_extraida: "1"
+                  destino_limpio: "Universidades"
+                  posicion: 576
+                  angulo: 147
+                  nombre_sistema: "TransMilenio"
+components:
+  schemas:
+    BusesRequest:
+      type: object
+      required:
+        - ruta
+        - Nombre
+      properties:
+        ruta:
+          type: string
+          description: Numero de servicio de la ruta.
+          example: "1"
+        Nombre:
+          type: string
+          description: Nombre del destino/ruta. La clave empieza por mayuscula tal como la envia la app.
+          example: "Universidades"
+    Bus:
+      type: object
+      properties:
+        id:
+          type: string
+          description: Identificador interno del vehiculo.
+        route_id:
+          type: integer
+          description: Id numerico interno de la ruta (distinto del numero publico de la ruta).
+        latitude:
+          type: number
+          format: double
+          description: Latitud GPS en grados decimales.
+        longitude:
+          type: number
+          format: double
+          description: Longitud GPS en grados decimales.
+        label:
+          type: string
+          description: Etiqueta/matricula visible del bus.
+        lasttime:
+          type: string
+          description: Hora del ultimo reporte GPS, formato hh:mm:ss AM/PM.
+        ruta_extraida:
+          type: string
+          description: Numero de servicio de la ruta (coincide con el campo ruta del request).
+        destino_limpio:
+          type: string
+          description: Destino/nombre de la ruta (coincide con el campo Nombre del request).
+        posicion:
+          type: number
+          description: Avance del vehiculo a lo largo del recorrido, en metros aproximados.
+        angulo:
+          type: integer
+          description: Rumbo/heading en grados (0-359).
+        nombre_sistema:
+          type: string
+          description: Nombre del sistema, p.ej. "TransMilenio".
